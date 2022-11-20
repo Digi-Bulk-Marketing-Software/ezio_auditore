@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_ffmpeg/flutter_ffmpeg.dart';
+import 'package:flutter_ffmpeg/media_information.dart';
 
 import '../codecs.dart';
 
@@ -9,10 +10,10 @@ class VideoUtil {
   final FlutterFFprobe _flutterFFprobe = FlutterFFprobe();
 
   Future<VideoInfo> getVideoInfo(String path) async {
-    final info = await _flutterFFprobe.getMediaInformation(path);
+    final MediaInformation info = await _flutterFFprobe.getMediaInformation(path);
     final tmpFile = File(path);
     var size = await tmpFile.length();
-    return VideoInfo.fromMap(info, size);
+    return VideoInfo.fromMap(info.getAllProperties(), size);
   }
 }
 
